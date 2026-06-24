@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>User Management</title>
+
+
+</head>
+
+
+<body>
+
+
+<h1>User Management System</h1>
+
+
+
+<h2>Add User</h2>
+
+
+<input id="name" placeholder="Name">
+
+<input id="email" placeholder="Email">
+
+<input id="age" placeholder="Age">
+
+
+<button onclick="addUser()">
+
+Add User
+
+</button>
+
+
+
+
+<h2>Users</h2>
+
+
+<button onclick="getUsers()">
+
+Show Users
+
+</button>
+
+
+<pre id="output"></pre>
+
+
+
+
+<script>
+
+
+function addUser(){
+
+
+fetch("/user",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+
+body:JSON.stringify({
+
+name:
+document.getElementById("name").value,
+
+
+email:
+document.getElementById("email").value,
+
+
+age:
+document.getElementById("age").value
+
+
+})
+
+
+})
+
+
+.then(res=>res.json())
+
+.then(data=>{
+
+
+document.getElementById("output").innerHTML=
+JSON.stringify(data,null,2);
+
+
+});
+
+
+}
+
+
+
+
+
+function getUsers(){
+
+
+
+fetch("/user")
+
+
+.then(res=>res.json())
+
+
+.then(data=>{
+
+
+document.getElementById("output").innerHTML=
+JSON.stringify(data,null,2);
+
+
+
+});
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
